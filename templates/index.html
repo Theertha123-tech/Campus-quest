@@ -1,4 +1,4 @@
-
+```html
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -17,9 +17,9 @@
         <div class="logo">Campus<span>Quest.</span></div>
 
         <nav>
-            <a href="index.html" class="active">Home</a>
+            <a href="/" class="active">Home</a>
             <a href="/submit/">Submit Evidence</a>
-            <a href="review.html">Review</a>
+            <a href="/review/">Review</a>
         </nav>
 
         <div class="nav-user">Student Portal</div>
@@ -32,7 +32,8 @@
             <div class="hero-content">
                 <p class="eyebrow">YOUR CAMPUS ADVENTURE STARTS HERE</p>
 
-                <h1>Explore your campus.<br>
+                <h1>
+                    Explore your campus.<br>
                     <span>Unlock the mystery.</span>
                 </h1>
 
@@ -41,7 +42,7 @@
                     submit your evidence and earn points with your team.
                 </p>
 
-                <a href="submit.html" class="primary-btn">
+                <a href="/submit/" class="primary-btn">
                     Start Your Quest →
                 </a>
             </div>
@@ -78,7 +79,7 @@
             </div>
         </section>
 
-        <!-- Clues Section -->
+        <!-- Dynamic Clues Section -->
         <section class="clues-section">
             <div class="section-heading">
                 <div>
@@ -86,44 +87,13 @@
                     <h2>Available Clues</h2>
                 </div>
 
-                <span class="clue-count">3 Challenges</span>
+                <span class="clue-count" id="clueCount">
+                    Loading clues...
+                </span>
             </div>
 
-            <div class="clue-grid">
-
-                <article class="clue-card">
-                    <div class="clue-number">01</div>
-                    <div class="clue-icon">🕰️</div>
-                    <h3>Clock Tower</h3>
-                    <p>Find the place where time never stops.</p>
-                    <div class="clue-footer">
-                        <span>10 Points</span>
-                        <span class="approved">Approved</span>
-                    </div>
-                </article>
-
-                <article class="clue-card">
-                    <div class="clue-number">02</div>
-                    <div class="clue-icon">📚</div>
-                    <h3>Library Sign</h3>
-                    <p>Discover the gateway to knowledge.</p>
-                    <div class="clue-footer">
-                        <span>15 Points</span>
-                        <span class="pending">Pending</span>
-                    </div>
-                </article>
-
-                <article class="clue-card">
-                    <div class="clue-number">03</div>
-                    <div class="clue-icon">🏫</div>
-                    <h3>Campus Mural</h3>
-                    <p>Find the artwork that tells a story.</p>
-                    <div class="clue-footer">
-                        <span>20 Points</span>
-                        <span class="open">Not Started</span>
-                    </div>
-                </article>
-
+            <div class="clue-grid" id="cluesContainer">
+                <p>Loading available clues...</p>
             </div>
         </section>
 
@@ -162,9 +132,14 @@
 
     </main>
 
+    <!-- Footer -->
     <footer>
         <p>© 2026 Campus Quest. Explore. Discover. Win.</p>
     </footer>
 
+    <!-- JavaScript -->
+    <script src="{% static 'js/clues.js' %}"></script>
+
 </body>
 </html>
+```
