@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Virtual environment
+.venv/
+
+# Environment variables and passwords
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Django database
+db.sqlite3
+
+# IDE settings
+.vscode/
