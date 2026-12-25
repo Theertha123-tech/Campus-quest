@@ -1,0 +1,170 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Quest | Explore. Discover. Win.</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">Campus<span>Quest.</span></div>
+
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="/submit/">Submit Evidence</a>
+            <a href="review.html">Review</a>
+        </nav>
+
+        <div class="nav-user">Student Portal</div>
+    </header>
+
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">YOUR CAMPUS ADVENTURE STARTS HERE</p>
+
+                <h1>Explore your campus.<br>
+                    <span>Unlock the mystery.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Solve clues, discover hidden campus spots,
+                    submit your evidence and earn points with your team.
+                </p>
+
+                <a href="submit.html" class="primary-btn">
+                    Start Your Quest →
+                </a>
+            </div>
+
+            <div class="hero-card">
+                <div class="quest-icon">🧭</div>
+                <p>THE CAMPUS QUEST</p>
+                <h2>Adventure awaits!</h2>
+                <span>Discover. Capture. Earn.</span>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section class="progress-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR JOURNEY</p>
+                    <h2>Team Progress</h2>
+                </div>
+                <span class="status-badge">● In Progress</span>
+            </div>
+
+            <div class="progress-details">
+                <div>
+                    <h3>Team Alpha</h3>
+                    <p>Keep exploring to earn more points!</p>
+                </div>
+
+                <h2>25 <small>/ 50 points</small></h2>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </section>
+
+        <!-- Clues Section -->
+        <section class="clues-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">FIND THE LOCATION</p>
+                    <h2>Available Clues</h2>
+                </div>
+
+                <span class="clue-count">3 Challenges</span>
+            </div>
+
+            <div class="clue-grid">
+
+                <article class="clue-card">
+                    <div class="clue-number">01</div>
+                    <div class="clue-icon">🕰️</div>
+                    <h3>Clock Tower</h3>
+                    <p>Find the place where time never stops.</p>
+                    <div class="clue-footer">
+                        <span>10 Points</span>
+                        <span class="approved">Approved</span>
+                    </div>
+                </article>
+
+                <article class="clue-card">
+                    <div class="clue-number">02</div>
+                    <div class="clue-icon">📚</div>
+                    <h3>Library Sign</h3>
+                    <p>Discover the gateway to knowledge.</p>
+                    <div class="clue-footer">
+                        <span>15 Points</span>
+                        <span class="pending">Pending</span>
+                    </div>
+                </article>
+
+                <article class="clue-card">
+                    <div class="clue-number">03</div>
+                    <div class="clue-icon">🏫</div>
+                    <h3>Campus Mural</h3>
+                    <p>Find the artwork that tells a story.</p>
+                    <div class="clue-footer">
+                        <span>20 Points</span>
+                        <span class="open">Not Started</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Leaderboard -->
+        <section class="leaderboard-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE TOP TEAMS</p>
+                    <h2>Leaderboard</h2>
+                </div>
+                <span class="trophy">🏆</span>
+            </div>
+
+            <div class="leaderboard-list">
+
+                <div class="leaderboard-row">
+                    <span class="rank">01</span>
+                    <span class="team-name">Team Beta</span>
+                    <strong>30 pts</strong>
+                </div>
+
+                <div class="leaderboard-row">
+                    <span class="rank">02</span>
+                    <span class="team-name">Team Alpha</span>
+                    <strong>25 pts</strong>
+                </div>
+
+                <div class="leaderboard-row">
+                    <span class="rank">03</span>
+                    <span class="team-name">Team Gamma</span>
+                    <strong>20 pts</strong>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Campus Quest. Explore. Discover. Win.</p>
+    </footer>
+
+</body>
+</html>

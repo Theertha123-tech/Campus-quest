@@ -1,0 +1,155 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submit Evidence | Campus Quest</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">Campus<span>Quest.</span></div>
+
+        <nav>
+           <a href="/">Home</a>
+<a href="/submit/" class="active">Submit Evidence</a>
+<a href="/review/">Review</a>
+        </nav>
+
+        <div class="nav-user">Student Portal</div>
+    </header>
+
+    <main class="container">
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+            <p class="eyebrow">YOUR NEXT CHALLENGE</p>
+            <h1>Submit Your Evidence</h1>
+            <p>Found the location? Share your proof and earn points for your team.</p>
+        </section>
+
+        <!-- Submission Form -->
+        <section class="submission-layout">
+
+            <div class="submission-form-card">
+
+                <h2>Challenge Submission</h2>
+                <p class="form-description">
+                    Fill in the details below to submit your evidence.
+                </p>
+
+                <form id="submissionForm">
+
+                    <div class="form-group">
+                        <label for="team">Team Name</label>
+
+                        <input
+                            type="text"
+                            id="team"
+                            name="team"
+                            placeholder="Enter your team name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clue">Select Your Clue</label>
+
+                        <select id="clue" name="clue" required>
+                            <option value="">Choose a challenge</option>
+                            <option value="1">Clock Tower – 10 Points</option>
+                            <option value="2">Library Sign – 15 Points</option>
+                            <option value="3">Campus Mural – 20 Points</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imageUrl">Evidence Image URL</label>
+
+                        <input
+                            type="url"
+                            id="imageUrl"
+                            name="imageUrl"
+                            placeholder="https://example.com/image.jpg"
+                            required
+                        >
+
+                        <small>Provide a valid HTTPS image link.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Additional Details</label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="4"
+                            placeholder="Describe where you found the clue..."
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="primary-btn submit-btn">
+                        Submit Evidence →
+                    </button>
+
+                    <p id="submissionMessage" class="submission-message"></p>
+
+                </form>
+
+            </div>
+
+            <!-- Information Card -->
+            <aside class="submission-info">
+
+                <div class="info-icon">📸</div>
+
+                <h2>Capture Your Discovery</h2>
+
+                <p>
+                    Every clue is an opportunity to explore
+                    your campus and earn points.
+                </p>
+
+                <div class="info-step">
+                    <span>01</span>
+                    <div>
+                        <h4>Find the location</h4>
+                        <p>Read the clue and discover the spot.</p>
+                    </div>
+                </div>
+
+                <div class="info-step">
+                    <span>02</span>
+                    <div>
+                        <h4>Capture evidence</h4>
+                        <p>Share an image link as proof.</p>
+                    </div>
+                </div>
+
+                <div class="info-step">
+                    <span>03</span>
+                    <div>
+                        <h4>Earn points</h4>
+                        <p>Get points after reviewer approval.</p>
+                    </div>
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Campus Quest. Explore. Discover. Win.</p>
+    </footer>
+<script src="{% static 'js/submit.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Review Evidence | Campus Quest</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">Campus<span>Quest.</span></div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/submit/">Submit Evidence</a>
+            <a href="/review/" class="active">Review</a>
+        </nav>
+
+        <div class="nav-user">Reviewer Portal</div>
+    </header>
+
+    <main class="container">
+
+        <!-- Heading -->
+        <section class="page-heading">
+            <p class="eyebrow">STAFF DASHBOARD</p>
+
+            <h1>Review Submissions</h1>
+
+            <p>Check the submitted evidence and decide whether to approve or reject it.</p>
+        </section>
+
+        <!-- Statistics -->
+        <section class="review-stats">
+
+            <div class="stat-card">
+                <span>Total Submissions</span>
+                <h2 id="totalCount">3</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Pending Review</span>
+                <h2 id="pendingCount">2</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Approved</span>
+                <h2 id="approvedCount">1</h2>
+            </div>
+
+        </section>
+
+        <!-- Submission List -->
+        <section class="review-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">EVIDENCE MANAGEMENT</p>
+                    <h2>Recent Submissions</h2>
+                </div>
+            </div>
+
+            <div id="reviewList">
+
+                <!-- Submission 1 -->
+                <article class="review-card">
+
+                    <div class="review-details">
+                        <span class="review-id">SUBMISSION #001</span>
+
+                        <h3>Team Alpha</h3>
+
+                        <p>Clue: Clock Tower</p>
+
+                        <p class="review-points">10 Points</p>
+
+                        <span class="review-status approved">
+                            Approved
+                        </span>
+                    </div>
+
+                    <div class="review-actions">
+                        <button class="approve-btn" disabled>
+                            Approved ✓
+                        </button>
+                    </div>
+
+                </article>
+
+                <!-- Submission 2 -->
+                <article class="review-card">
+
+                    <div class="review-details">
+                        <span class="review-id">SUBMISSION #002</span>
+
+                        <h3>Team Beta</h3>
+
+                        <p>Clue: Library Sign</p>
+
+                        <p class="review-points">15 Points</p>
+
+                        <span class="review-status pending">
+                            Pending
+                        </span>
+                    </div>
+
+                    <div class="review-actions">
+                        <button class="approve-btn"
+                            onclick="reviewSubmission(this, 'Approved')">
+                            Approve
+                        </button>
+
+                        <button class="reject-btn"
+                            onclick="reviewSubmission(this, 'Rejected')">
+                            Reject
+                        </button>
+                    </div>
+
+                </article>
+
+                <!-- Submission 3 -->
+                <article class="review-card">
+
+                    <div class="review-details">
+                        <span class="review-id">SUBMISSION #003</span>
+
+                        <h3>Team Gamma</h3>
+
+                        <p>Clue: Campus Mural</p>
+
+                        <p class="review-points">20 Points</p>
+
+                        <span class="review-status pending">
+                            Pending
+                        </span>
+                    </div>
+
+                    <div class="review-actions">
+                        <button class="approve-btn"
+                            onclick="reviewSubmission(this, 'Approved')">
+                            Approve
+                        </button>
+
+                        <button class="reject-btn"
+                            onclick="reviewSubmission(this, 'Rejected')">
+                            Reject
+                        </button>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Campus Quest. Explore. Discover. Win.</p>
+    </footer>
+
+    <script src="{% static 'js/review.js' %}"></script>
+
+</body>
+</html>
