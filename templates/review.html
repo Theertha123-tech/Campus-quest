@@ -1,4 +1,4 @@
-
+html
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -34,7 +34,10 @@
 
             <h1>Review Submissions</h1>
 
-            <p>Check the submitted evidence and decide whether to approve or reject it.</p>
+            <p>
+                Check the submitted evidence and decide whether
+                to approve or reject it.
+            </p>
         </section>
 
         <!-- Statistics -->
@@ -42,17 +45,17 @@
 
             <div class="stat-card">
                 <span>Total Submissions</span>
-                <h2 id="totalCount">3</h2>
+                <h2 id="totalCount">0</h2>
             </div>
 
             <div class="stat-card">
                 <span>Pending Review</span>
-                <h2 id="pendingCount">2</h2>
+                <h2 id="pendingCount">0</h2>
             </div>
 
             <div class="stat-card">
                 <span>Approved</span>
-                <h2 id="approvedCount">1</h2>
+                <h2 id="approvedCount">0</h2>
             </div>
 
         </section>
@@ -68,104 +71,24 @@
             </div>
 
             <div id="reviewList">
-
-                <!-- Submission 1 -->
-                <article class="review-card">
-
-                    <div class="review-details">
-                        <span class="review-id">SUBMISSION #001</span>
-
-                        <h3>Team Alpha</h3>
-
-                        <p>Clue: Clock Tower</p>
-
-                        <p class="review-points">10 Points</p>
-
-                        <span class="review-status approved">
-                            Approved
-                        </span>
-                    </div>
-
-                    <div class="review-actions">
-                        <button class="approve-btn" disabled>
-                            Approved ✓
-                        </button>
-                    </div>
-
-                </article>
-
-                <!-- Submission 2 -->
-                <article class="review-card">
-
-                    <div class="review-details">
-                        <span class="review-id">SUBMISSION #002</span>
-
-                        <h3>Team Beta</h3>
-
-                        <p>Clue: Library Sign</p>
-
-                        <p class="review-points">15 Points</p>
-
-                        <span class="review-status pending">
-                            Pending
-                        </span>
-                    </div>
-
-                    <div class="review-actions">
-                        <button class="approve-btn"
-                            onclick="reviewSubmission(this, 'Approved')">
-                            Approve
-                        </button>
-
-                        <button class="reject-btn"
-                            onclick="reviewSubmission(this, 'Rejected')">
-                            Reject
-                        </button>
-                    </div>
-
-                </article>
-
-                <!-- Submission 3 -->
-                <article class="review-card">
-
-                    <div class="review-details">
-                        <span class="review-id">SUBMISSION #003</span>
-
-                        <h3>Team Gamma</h3>
-
-                        <p>Clue: Campus Mural</p>
-
-                        <p class="review-points">20 Points</p>
-
-                        <span class="review-status pending">
-                            Pending
-                        </span>
-                    </div>
-
-                    <div class="review-actions">
-                        <button class="approve-btn"
-                            onclick="reviewSubmission(this, 'Approved')">
-                            Approve
-                        </button>
-
-                        <button class="reject-btn"
-                            onclick="reviewSubmission(this, 'Rejected')">
-                            Reject
-                        </button>
-                    </div>
-
-                </article>
-
+                <p>Loading submissions...</p>
             </div>
 
         </section>
 
     </main>
 
+    <!-- Footer -->
     <footer>
         <p>© 2026 Campus Quest. Explore. Discover. Win.</p>
     </footer>
 
+    <!-- CSRF Token -->
+    <form hidden>
+        {% csrf_token %}
+    </form>
+
+    <!-- JavaScript -->
     <script src="{% static 'js/review.js' %}"></script>
 
 </body>

@@ -1,14 +1,12 @@
+
 from rest_framework import serializers
-from .models import Leaderboard
+from teams.models import Team
 
 
 class LeaderboardSerializer(serializers.ModelSerializer):
-
-    team_name = serializers.CharField(
-        source='team.name',
-        read_only=True
-    )
+    team_name = serializers.CharField(source='name', read_only=True)
+    total_points = serializers.IntegerField(source='score', read_only=True)
 
     class Meta:
-        model = Leaderboard
-        fields = ['id', 'team', 'team_name', 'total_points', 'updated_at']
+        model = Team
+        fields = ['id', 'team_name', 'total_points']

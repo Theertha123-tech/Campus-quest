@@ -1,9 +1,9 @@
+
 from rest_framework import generics
-from .models import Leaderboard
+from teams.models import Team
 from .serializers import LeaderboardSerializer
 
 
 class LeaderboardListAPIView(generics.ListAPIView):
-
-    queryset = Leaderboard.objects.select_related('team').order_by('-total_points')
+    queryset = Team.objects.order_by('-score')
     serializer_class = LeaderboardSerializer

@@ -1,17 +1,20 @@
-```html
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Campus Quest | Explore. Discover. Win.</title>
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
 <body>
-
+<form style="display:none;">
+    {% csrf_token %}
+</form>
     <!-- Navigation -->
     <header class="navbar">
         <div class="logo">Campus<span>Quest.</span></div>
@@ -20,9 +23,14 @@
             <a href="/" class="active">Home</a>
             <a href="/submit/">Submit Evidence</a>
             <a href="/review/">Review</a>
+            <a href="/login/">Login</a>
+            <a href="/register/">Register</a>
         </nav>
 
-        <div class="nav-user">Student Portal</div>
+        <div class="nav-user" id="navUser">
+    <span id="userName">Student Portal</span>
+    <button id="logoutBtn" style="display:none;">Logout</button>
+</div>
     </header>
 
     <main class="container">
@@ -62,20 +70,24 @@
                     <p class="eyebrow">YOUR JOURNEY</p>
                     <h2>Team Progress</h2>
                 </div>
+
                 <span class="status-badge">● In Progress</span>
             </div>
 
             <div class="progress-details">
                 <div>
-                    <h3>Team Alpha</h3>
+                    <h3 id="progressTeamName">Team Alpha</h3>
                     <p>Keep exploring to earn more points!</p>
                 </div>
 
-                <h2>25 <small>/ 50 points</small></h2>
+                <h2>
+                    <span id="progressScore">0</span>
+                    <small>/ 50 points</small>
+                </h2>
             </div>
 
             <div class="progress-bar">
-                <div class="progress-fill"></div>
+                <div class="progress-fill" id="progressFill"></div>
             </div>
         </section>
 
@@ -104,29 +116,12 @@
                     <p class="eyebrow">THE TOP TEAMS</p>
                     <h2>Leaderboard</h2>
                 </div>
+
                 <span class="trophy">🏆</span>
             </div>
 
-            <div class="leaderboard-list">
-
-                <div class="leaderboard-row">
-                    <span class="rank">01</span>
-                    <span class="team-name">Team Beta</span>
-                    <strong>30 pts</strong>
-                </div>
-
-                <div class="leaderboard-row">
-                    <span class="rank">02</span>
-                    <span class="team-name">Team Alpha</span>
-                    <strong>25 pts</strong>
-                </div>
-
-                <div class="leaderboard-row">
-                    <span class="rank">03</span>
-                    <span class="team-name">Team Gamma</span>
-                    <strong>20 pts</strong>
-                </div>
-
+            <div class="leaderboard-list" id="leaderboardList">
+                <p>Loading leaderboard...</p>
             </div>
         </section>
 
@@ -139,7 +134,8 @@
 
     <!-- JavaScript -->
     <script src="{% static 'js/clues.js' %}"></script>
+<script src="{% static 'js/leaderboard.js' %}"></script>
+<script src="{% static 'js/auth.js' %}"></script>
 
 </body>
 </html>
-```

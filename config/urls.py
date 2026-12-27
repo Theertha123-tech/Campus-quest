@@ -1,33 +1,45 @@
-"""
-URL configuration for config project.
 
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/6.1/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
 from django.contrib import admin
-from django.urls import path
-from . import views
-from django.views.generic import TemplateView
 from django.urls import path, include
+from django.views.generic import TemplateView
+
+from . import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.home, name='home'),
-    path('submit/', TemplateView.as_view(template_name='submit.html'), name='submit'),
-    path('review/', TemplateView.as_view(template_name='review.html'), name='review'),
 
+    # Homepage
+    path('', views.home, name='home'),
+
+    # Frontend pages
+    path(
+        'submit/',
+        TemplateView.as_view(template_name='submit.html'),
+        name='submit'
+    ),
+
+    path(
+        'review/',
+        TemplateView.as_view(template_name='review.html'),
+        name='review'
+    ),
+
+    path(
+        'register/',
+        TemplateView.as_view(template_name='register.html'),
+        name='register'
+    ),
+
+    path(
+        'login/',
+        TemplateView.as_view(template_name='login.html'),
+        name='login-page'
+    ),
+
+    # Backend APIs
     path('api/clues/', include('clues.urls')),
     path('api/teams/', include('teams.urls')),
     path('api/submissions/', include('submissions.urls')),
     path('api/leaderboard/', include('leaderboard.urls')),
+    path('api/accounts/', include('accounts.urls')),
 ]

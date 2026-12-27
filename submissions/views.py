@@ -18,12 +18,10 @@ class SubmissionListCreateAPIView(generics.ListCreateAPIView):
 
 
 # Approve or reject a submission
+
 class SubmissionReviewAPIView(APIView):
-
     def post(self, request, pk):
-
         submission = get_object_or_404(Submission, pk=pk)
-
         decision = request.data.get('status')
 
         if decision not in ['approved', 'rejected']:
@@ -41,6 +39,10 @@ class SubmissionReviewAPIView(APIView):
         submission.status = decision
         submission.reviewed_at = timezone.now()
         submission.save()
+
+        if decision == 'approved':
+            submission.team.score += submission.clue.points
+            submission.team.save()
 
         return Response({
             'message': f'Submission {decision} successfully',

@@ -1,0 +1,147 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Campus Quest</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Campus<span>Quest.</span></div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login/">Login</a>
+            <a href="/register/" class="active">Register</a>
+        </nav>
+
+        <div class="nav-user">Student Portal</div>
+    </header>
+
+    <main class="container">
+
+        <section class="form-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">JOIN THE ADVENTURE</p>
+                    <h2>Create Your Account</h2>
+                    <p>Register your team or join an existing team.</p>
+                </div>
+            </div>
+
+            <div class="form-card">
+
+                <div class="form-group">
+                    <label for="registerType">Registration Type</label>
+
+                    <select id="registerType">
+                        <option value="leader">Create a New Team</option>
+                        <option value="member">Join an Existing Team</option>
+                    </select>
+                </div>
+
+                <!-- Team Leader Registration -->
+                <form id="leaderForm">
+
+                    {% csrf_token %}
+
+                    <h3>Team Leader Registration</h3>
+
+                    <div class="form-group">
+                        <label for="leaderName">Full Name</label>
+                        <input type="text" id="leaderName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teamName">Team Name</label>
+                        <input type="text" id="teamName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="leaderUsername">Username</label>
+                        <input type="text" id="leaderUsername" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="leaderEmail">Email</label>
+                        <input type="email" id="leaderEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="leaderPassword">Password</label>
+                        <input type="password" id="leaderPassword" minlength="8" required>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Create Team
+                    </button>
+
+                </form>
+
+                <!-- Team Member Registration -->
+                <form id="memberForm" style="display:none;">
+
+                    {% csrf_token %}
+
+                    <h3>Team Member Registration</h3>
+
+                    <div class="form-group">
+                        <label for="memberName">Full Name</label>
+                        <input type="text" id="memberName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teamCode">Team Code</label>
+                        <input type="text" id="teamCode" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memberUsername">Username</label>
+                        <input type="text" id="memberUsername" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memberEmail">Email</label>
+                        <input type="email" id="memberEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memberPassword">Password</label>
+                        <input type="password" id="memberPassword" minlength="8" required>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Join Team
+                    </button>
+
+                </form>
+
+                <p id="message"></p>
+
+                <p>
+                    Already have an account?
+                    <a href="/login/">Login here</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Campus Quest. Explore. Discover. Win.</p>
+    </footer>
+
+    <script src="{% static 'js/register.js' %}"></script>
+
+</body>
+</html>

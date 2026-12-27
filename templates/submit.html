@@ -18,9 +18,9 @@
         <div class="logo">Campus<span>Quest.</span></div>
 
         <nav>
-           <a href="/">Home</a>
-<a href="/submit/" class="active">Submit Evidence</a>
-<a href="/review/">Review</a>
+            <a href="/">Home</a>
+            <a href="/submit/" class="active">Submit Evidence</a>
+            <a href="/review/">Review</a>
         </nav>
 
         <div class="nav-user">Student Portal</div>
@@ -32,7 +32,10 @@
         <section class="page-heading">
             <p class="eyebrow">YOUR NEXT CHALLENGE</p>
             <h1>Submit Your Evidence</h1>
-            <p>Found the location? Share your proof and earn points for your team.</p>
+            <p>
+                Found the location? Share your proof and earn points
+                for your team.
+            </p>
         </section>
 
         <!-- Submission Form -->
@@ -41,35 +44,33 @@
             <div class="submission-form-card">
 
                 <h2>Challenge Submission</h2>
+
                 <p class="form-description">
                     Fill in the details below to submit your evidence.
                 </p>
 
                 <form id="submissionForm">
+                 {% csrf_token %}
 
+                    <!-- Team Selection -->
                     <div class="form-group">
-                        <label for="team">Team Name</label>
+                        <label for="team">Select Your Team</label>
 
-                        <input
-                            type="text"
-                            id="team"
-                            name="team"
-                            placeholder="Enter your team name"
-                            required
-                        >
+                        <select id="team" name="team" required>
+                            <option value="">Loading teams...</option>
+                        </select>
                     </div>
 
+                    <!-- Clue Selection -->
                     <div class="form-group">
                         <label for="clue">Select Your Clue</label>
 
                         <select id="clue" name="clue" required>
-                            <option value="">Choose a challenge</option>
-                            <option value="1">Clock Tower – 10 Points</option>
-                            <option value="2">Library Sign – 15 Points</option>
-                            <option value="3">Campus Mural – 20 Points</option>
+                            <option value="">Loading clues...</option>
                         </select>
                     </div>
 
+                    <!-- Evidence Image URL -->
                     <div class="form-group">
                         <label for="imageUrl">Evidence Image URL</label>
 
@@ -84,6 +85,7 @@
                         <small>Provide a valid HTTPS image link.</small>
                     </div>
 
+                    <!-- Additional Details -->
                     <div class="form-group">
                         <label for="description">Additional Details</label>
 
@@ -95,11 +97,21 @@
                         ></textarea>
                     </div>
 
-                    <button type="submit" class="primary-btn submit-btn">
+                    <!-- Submit Button -->
+                    <button
+                        type="submit"
+                        class="primary-btn submit-btn"
+                        id="submitButton"
+                    >
                         Submit Evidence →
                     </button>
 
-                    <p id="submissionMessage" class="submission-message"></p>
+                    <p
+                        id="submissionMessage"
+                        class="submission-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
 
                 </form>
 
@@ -147,9 +159,14 @@
 
     </main>
 
+    <!-- Footer -->
     <footer>
         <p>© 2026 Campus Quest. Explore. Discover. Win.</p>
     </footer>
-<script src="{% static 'js/submit.js' %}"></script>
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/submit.js' %}"></script>
+
 </body>
 </html>
+```
