@@ -1,4 +1,4 @@
-html
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -40,6 +40,14 @@ html
             </p>
         </section>
 
+        <!-- Reviewer access information -->
+        <section class="form-description">
+            <p>
+                <strong>Administrator access required.</strong>
+                Only authorized administrators can approve or reject evidence.
+            </p>
+        </section>
+
         <!-- Statistics -->
         <section class="review-stats">
 
@@ -70,7 +78,7 @@ html
                 </div>
             </div>
 
-            <div id="reviewList">
+            <div id="reviewList" aria-live="polite">
                 <p>Loading submissions...</p>
             </div>
 

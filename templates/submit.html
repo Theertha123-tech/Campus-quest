@@ -5,15 +5,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Submit Evidence | Campus Quest</title>
-
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
 <body>
 
-    <!-- Navigation -->
     <header class="navbar">
         <div class="logo">Campus<span>Quest.</span></div>
 
@@ -28,7 +25,6 @@
 
     <main class="container">
 
-        <!-- Page Heading -->
         <section class="page-heading">
             <p class="eyebrow">YOUR NEXT CHALLENGE</p>
             <h1>Submit Your Evidence</h1>
@@ -38,7 +34,6 @@
             </p>
         </section>
 
-        <!-- Submission Form -->
         <section class="submission-layout">
 
             <div class="submission-form-card">
@@ -50,15 +45,12 @@
                 </p>
 
                 <form id="submissionForm">
-                 {% csrf_token %}
+                    {% csrf_token %}
 
-                    <!-- Team Selection -->
+                    <!-- Automatically identified team -->
                     <div class="form-group">
-                        <label for="team">Select Your Team</label>
-
-                        <select id="team" name="team" required>
-                            <option value="">Loading teams...</option>
-                        </select>
+                        <label>Your Team</label>
+                        <p id="teamInfo">Loading your team...</p>
                     </div>
 
                     <!-- Clue Selection -->
@@ -97,7 +89,6 @@
                         ></textarea>
                     </div>
 
-                    <!-- Submit Button -->
                     <button
                         type="submit"
                         class="primary-btn submit-btn"
@@ -117,7 +108,6 @@
 
             </div>
 
-            <!-- Information Card -->
             <aside class="submission-info">
 
                 <div class="info-icon">📸</div>
@@ -159,14 +149,11 @@
 
     </main>
 
-    <!-- Footer -->
     <footer>
         <p>© 2026 Campus Quest. Explore. Discover. Win.</p>
     </footer>
 
-    <!-- JavaScript -->
     <script src="{% static 'js/submit.js' %}"></script>
 
 </body>
 </html>
-```

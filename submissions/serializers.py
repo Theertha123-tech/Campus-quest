@@ -9,13 +9,28 @@ class SubmissionSerializer(serializers.ModelSerializer):
         model = Submission
         fields = '__all__'
         read_only_fields = [
+            'team',
             'status',
             'submitted_at',
             'reviewed_at'
         ]
 
     def validate(self, data):
-        team = data.get('team')
+
+        request = self.context.get('request')
+
+        if not request or not request.user.is_authenticated:
+            raise serializers.ValidationError(
+                "You must be logged in to submit evidence."
+            )
+
+        try:
+            team = request.user.student_profile.team
+        except Exception:
+            raise serializers.ValidationError(
+                "Your student team profile could not be found."
+            )
+
         clue = data.get('clue')
 
         existing = Submission.objects.filter(

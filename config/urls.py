@@ -18,11 +18,7 @@ urlpatterns = [
         name='submit'
     ),
 
-    path(
-        'review/',
-        TemplateView.as_view(template_name='review.html'),
-        name='review'
-    ),
+path('review/', views.review_page, name='review'),
 
     path(
         'register/',
