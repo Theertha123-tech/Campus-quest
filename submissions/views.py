@@ -2,7 +2,7 @@
 from rest_framework import generics, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated, IsAdminUser
+from rest_framework.permissions import IsAuthenticated, BasePermission
 from rest_framework.exceptions import PermissionDenied
 
 from django.shortcuts import get_object_or_404
@@ -12,15 +12,39 @@ from .models import Submission
 from .serializers import SubmissionSerializer
 
 
+class IsReviewer(BasePermission):
+    """
+    Allows administrators and users in the Judges group.
+    """
+
+    def has_permission(self, request, view):
+        user = request.user
+
+        return (
+            user.is_authenticated
+            and (
+                user.is_staff
+                or user.groups.filter(name='Judges').exists()
+            )
+        )
+
+
 class SubmissionListCreateAPIView(generics.ListCreateAPIView):
     serializer_class = SubmissionSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        if self.request.user.is_staff:
+        user = self.request.user
+
+        # Admins and judges can see all submissions.
+        if (
+            user.is_staff
+            or user.groups.filter(name='Judges').exists()
+        ):
             return Submission.objects.all().order_by('-submitted_at')
 
-        profile = getattr(self.request.user, 'student_profile', None)
+        # Students can see only their team's submissions.
+        profile = getattr(user, 'student_profile', None)
 
         if profile is None:
             return Submission.objects.none()
@@ -30,7 +54,11 @@ class SubmissionListCreateAPIView(generics.ListCreateAPIView):
         ).order_by('-submitted_at')
 
     def perform_create(self, serializer):
-        profile = getattr(self.request.user, 'student_profile', None)
+        profile = getattr(
+            self.request.user,
+            'student_profile',
+            None
+        )
 
         if profile is None:
             raise PermissionDenied(
@@ -41,7 +69,7 @@ class SubmissionListCreateAPIView(generics.ListCreateAPIView):
 
 
 class SubmissionReviewAPIView(APIView):
-    permission_classes = [IsAdminUser]
+    permission_classes = [IsReviewer]
 
     def post(self, request, pk):
         submission = get_object_or_404(Submission, pk=pk)

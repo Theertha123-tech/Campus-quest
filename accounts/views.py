@@ -63,6 +63,44 @@ class LoginAPIView(APIView):
             "error": "Invalid username or password."
         }, status=status.HTTP_401_UNAUTHORIZED)
 
+class JudgeLoginAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        username = request.data.get('username')
+        password = request.data.get('password')
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if user is None:
+            return Response({
+                "error": "Invalid username or password."
+            }, status=status.HTTP_401_UNAUTHORIZED)
+
+        # Only users belonging to the Judges group can log in here.
+        is_judge = user.groups.filter(name='Judges').exists()
+
+        if not is_judge:
+            return Response({
+                "error": "You are not authorized to access the Judge Portal."
+            }, status=status.HTTP_403_FORBIDDEN)
+
+        if not user.is_active:
+            return Response({
+                "error": "This account is inactive."
+            }, status=status.HTTP_403_FORBIDDEN)
+
+        login(request, user)
+
+        return Response({
+            "message": "Judge login successful!",
+            "username": user.username
+        }, status=status.HTTP_200_OK)
+
 
 class LogoutAPIView(APIView):
     def post(self, request):

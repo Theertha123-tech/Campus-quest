@@ -18,7 +18,7 @@ urlpatterns = [
         name='submit'
     ),
 
-path('review/', views.review_page, name='review'),
+    path('review/', views.review_page, name='review'),
 
     path(
         'register/',
@@ -30,6 +30,13 @@ path('review/', views.review_page, name='review'),
         'login/',
         TemplateView.as_view(template_name='login.html'),
         name='login-page'
+    ),
+
+    # Judge login page
+    path(
+        'judge/login/',
+        TemplateView.as_view(template_name='judge_login.html'),
+        name='judge-login'
     ),
 
     # Backend APIs
