@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     const reviewList = document.getElementById("reviewList");
@@ -16,8 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ]);
 
             if (!submissionResponse.ok) {
-                throw new Error("Could not load submissions. Status: " +
-                    submissionResponse.status);
+                throw new Error("Could not load submissions.");
             }
 
             if (!teamResponse.ok || !clueResponse.ok) {
@@ -55,6 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             submissions.forEach(submission => {
+
                 const card = document.createElement("article");
                 card.className = "review-card";
 
@@ -79,27 +78,57 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const status = document.createElement("span");
                 status.className = `review-status ${submission.status}`;
-                status.textContent = submission.status;
+                status.textContent =
+                    submission.status.charAt(0).toUpperCase() +
+                    submission.status.slice(1);
 
                 details.append(id, team, clue, points, status);
 
                 const actions = document.createElement("div");
                 actions.className = "review-actions";
 
-                const image = document.createElement("img");
-                image.src = submission.image_url;
-                image.alt = "Submitted evidence";
-                image.style.width = "150px";
+                // Evidence image
+                if (submission.image_url) {
+                    const image = document.createElement("img");
 
-                actions.appendChild(image);
+                    image.src = submission.image_url;
+                    image.alt = "Evidence submitted by " +
+                        (teamNames[submission.team] || "team");
 
+                    image.className = "evidence-preview";
+
+                    image.onerror = function () {
+                        image.alt = "Evidence image unavailable";
+                        image.style.display = "none";
+                    };
+
+                    actions.appendChild(image);
+                }
+
+                // Submission description
                 if (submission.description) {
                     const description = document.createElement("p");
                     description.textContent = submission.description;
+                    description.className = "evidence-description";
+
                     actions.appendChild(description);
                 }
 
+                // Submission date
+                if (submission.submitted_at) {
+                    const date = document.createElement("p");
+
+                    date.className = "submission-date";
+                    date.textContent =
+                        "Submitted: " +
+                        new Date(submission.submitted_at).toLocaleString();
+
+                    actions.appendChild(date);
+                }
+
+                // Approve and Reject buttons
                 if (submission.status === "pending") {
+
                     const approveButton = document.createElement("button");
                     approveButton.className = "approve-btn";
                     approveButton.textContent = "Approve";
@@ -130,6 +159,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     async function reviewSubmission(id, decision) {
+
         const csrfInput = document.querySelector(
             '[name="csrfmiddlewaretoken"]'
         );

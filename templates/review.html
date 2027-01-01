@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -6,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Review Evidence | Campus Quest</title>
+    <title>Judge Dashboard | Campus Quest</title>
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
@@ -23,28 +22,29 @@
             <a href="/review/" class="active">Review</a>
         </nav>
 
-        <div class="nav-user">Reviewer Portal</div>
+        <div class="nav-user">Judge Portal</div>
     </header>
 
     <main class="container">
 
-        <!-- Heading -->
+        <!-- Dashboard Heading -->
         <section class="page-heading">
-            <p class="eyebrow">STAFF DASHBOARD</p>
+            <p class="eyebrow">JUDGE & REVIEWER DASHBOARD</p>
 
             <h1>Review Submissions</h1>
 
             <p>
-                Check the submitted evidence and decide whether
-                to approve or reject it.
+                Examine the evidence submitted by teams and approve
+                or reject submissions based on the given clues.
             </p>
         </section>
 
-        <!-- Reviewer access information -->
+        <!-- Reviewer Information -->
         <section class="form-description">
             <p>
-                <strong>Administrator access required.</strong>
-                Only authorized administrators can approve or reject evidence.
+                <strong>Authorized Reviewers Only.</strong>
+                Judges and administrators can review submissions
+                and update their status.
             </p>
         </section>
 
@@ -75,6 +75,7 @@
                 <div>
                     <p class="eyebrow">EVIDENCE MANAGEMENT</p>
                     <h2>Recent Submissions</h2>
+                    <p>Review the evidence and make your decision.</p>
                 </div>
             </div>
 

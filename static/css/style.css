@@ -775,3 +775,122 @@ footer {
         width: 100%;
     }
 }
+/* =================================
+   JUDGE DASHBOARD IMPROVEMENTS
+================================= */
+
+.review-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 25px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+}
+
+.review-details {
+    flex: 1;
+}
+
+.review-details h3 {
+    margin: 12px 0;
+}
+
+.review-id {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.review-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.review-status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.review-status.approved {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.review-status.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.review-actions {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.evidence-preview {
+    width: 100%;
+    max-width: 280px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+}
+
+.evidence-description {
+    color: #475569;
+    line-height: 1.6;
+}
+
+.submission-date {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.review-actions .approve-btn,
+.review-actions .reject-btn {
+    min-width: 110px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.review-actions .approve-btn {
+    background: #16a34a;
+    color: white;
+}
+
+.review-actions .reject-btn {
+    background: #dc2626;
+    color: white;
+}
+
+.review-actions button:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 700px) {
+    .review-card {
+        flex-direction: column;
+    }
+
+    .review-actions {
+        width: 100%;
+    }
+
+    .evidence-preview {
+        max-width: 100%;
+        height: 200px;
+    }
+}
