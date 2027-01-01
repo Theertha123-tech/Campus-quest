@@ -236,3 +236,6 @@ db.sqlite3
 
 # IDE settings
 .vscode/
+
+# Collected static files for production
+staticfiles/
