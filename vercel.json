@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "https://campus-quest-t91i.onrender.com/$1"
+    }
+  ]
+}
